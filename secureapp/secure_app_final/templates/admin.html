@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Admin Panel — SecureApp{% endblock %}
+{% block content %}
+<main>
+
+  <div style="margin-bottom:2rem; display:flex; align-items:center; justify-content:space-between;">
+    <div>
+      <h2 style="font-size:1.6rem; font-weight:800;">
+        🛡️ Admin Panel
+      </h2>
+      <p style="color:var(--muted); font-size:0.88rem; margin-top:0.3rem;">
+        Accessible only to <span style="color:var(--accent)">admin</span> role — RBAC enforced
+      </p>
+    </div>
+    <span class="badge badge-admin" style="font-size:0.85rem; padding:0.4rem 1rem;">ADMIN ONLY</span>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-grid" style="margin-bottom:1.5rem;">
+    <div class="stat-card">
+      <div class="stat-number">{{ users | length }}</div>
+      <div class="stat-label">Total Users</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">{{ users | selectattr('role','equalto','admin') | list | length }}</div>
+      <div class="stat-label">Admins</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">{{ users | selectattr('role','equalto','user') | list | length }}</div>
+      <div class="stat-label">Regular Users</div>
+    </div>
+  </div>
+
+  <!-- USERS TABLE -->
+  <div class="card" style="margin-bottom:1.5rem;">
+    <div class="card-title">
+      All Users
+      <span class="sec-tag">FERNET DECRYPTED</span>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Username</th>
+          <th>Role</th>
+          <th>Phone (Decrypted)</th>
+          <th>Email (Decrypted)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in users %}
+        <tr>
+          <td style="color:var(--muted)">{{ u.id }}</td>
+          <td style="color:var(--text); font-weight:700;">{{ u.username }}</td>
+          <td><span class="badge badge-{{ u.role }}">{{ u.role | upper }}</span></td>
+          <td style="color:var(--success)">{{ u.phone }}</td>
+          <td style="color:var(--success)">{{ u.email }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- HASHED PASSWORDS DISPLAY -->
+  <div class="card">
+    <div class="card-title">
+      Stored Password Hashes
+      <span class="sec-tag">NO PLAINTEXT</span>
+    </div>
+    <p style="color:var(--muted); font-size:0.83rem; margin-bottom:1rem;">
+      These are the actual values stored in the database — hashed with PBKDF2-SHA256 + salt. Nobody, including the admin, can reverse these.
+    </p>
+
+    {% for u in users %}
+    <div style="margin-bottom:1rem;">
+      <div style="font-size:0.78rem; color:var(--muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:0.3rem;">
+        {{ u.username }} <span class="badge badge-{{ u.role }}">{{ u.role }}</span>
+      </div>
+      <div class="hash-text" style="background:var(--surface); padding:0.6rem 0.8rem; border-radius:6px; border:1px solid var(--border);">
+        {{ u.password_hash }}
+      </div>
+    </div>
+    {% endfor %}
+
+  </div>
+
+</main>
+{% endblock %}

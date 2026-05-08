@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}403 Forbidden — SecureApp{% endblock %}
+{% block content %}
+<div class="center-page">
+  <div style="text-align:center; max-width:420px;">
+    <div style="font-size:5rem; margin-bottom:1rem;">🚫</div>
+    <h1 style="font-size:4rem; font-weight:800; color:var(--danger); font-family:var(--mono);">403</h1>
+    <h2 style="font-size:1.3rem; margin-bottom:0.8rem;">Access Forbidden</h2>
+    <p style="color:var(--muted); font-size:0.9rem; margin-bottom:2rem; line-height:1.6;">
+      You do not have permission to view this page.<br/>
+      This area is restricted to <span style="color:var(--accent); font-weight:700;">Admin</span> users only.
+    </p>
+    <div style="background:rgba(255,61,113,0.08); border:1px solid rgba(255,61,113,0.2); border-radius:8px; padding:1rem; margin-bottom:1.5rem; font-size:0.82rem; color:var(--muted); font-family:var(--mono); text-align:left;">
+      Your role: <strong style="color:var(--danger)">{{ session.get('role','unknown') | upper }}</strong><br/>
+      Required role: <strong style="color:var(--accent)">ADMIN</strong><br/>
+      Result: <strong style="color:var(--danger)">ACCESS DENIED</strong>
+    </div>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-primary" style="display:inline-flex; width:auto; padding:0.7rem 2rem;">
+      ← Back to Dashboard
+    </a>
+  </div>
+</div>
+{% endblock %}

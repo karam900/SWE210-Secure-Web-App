@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — SecureApp{% endblock %}
+{% block content %}
+<main>
+
+  <div style="margin-bottom:2rem;">
+    <h2 style="font-size:1.6rem; font-weight:800;">
+      Welcome, <span style="color:var(--accent)">{{ user['username'] }}</span>
+    </h2>
+    <p style="color:var(--muted); font-size:0.88rem; margin-top:0.3rem;">
+      You are logged in as <strong style="color:var(--text)">{{ user['role'] | upper }}</strong>
+    </p>
+  </div>
+
+  <!-- SECURITY FEATURES OVERVIEW -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-number">🔑</div>
+      <div class="stat-label">Password Hashed</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">🔒</div>
+      <div class="stat-label">Data Encrypted</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">🛡️</div>
+      <div class="stat-number" style="font-size:1.1rem;">{{ user['role'] | upper }}</div>
+      <div class="stat-label">Your Role</div>
+    </div>
+  </div>
+
+  <!-- USER PROFILE CARD -->
+  <div class="card" style="margin-bottom:1.5rem;">
+    <div class="card-title">
+      Your Profile
+      <span class="sec-tag">FERNET DECRYPTED</span>
+    </div>
+
+    <div class="info-row">
+      <div class="info-label">Username</div>
+      <div class="info-value">{{ user['username'] }}</div>
+    </div>
+
+    <div class="info-row">
+      <div class="info-label">Role</div>
+      <div class="info-value">
+        <span class="badge badge-{{ user['role'] }}">{{ user['role'] | upper }}</span>
+      </div>
+    </div>
+
+    <div class="info-row">
+      <div class="info-label">Phone</div>
+      <div class="info-value" style="color:var(--success)">{{ phone }}</div>
+    </div>
+
+    <div class="info-row">
+      <div class="info-label">Email</div>
+      <div class="info-value" style="color:var(--success)">{{ email }}</div>
+    </div>
+  </div>
+
+  <!-- HASHED PASSWORD DISPLAY -->
+  <div class="card" style="margin-bottom:1.5rem;">
+    <div class="card-title">
+      Password Storage
+      <span class="sec-tag">BCRYPT HASH</span>
+    </div>
+    <p style="color:var(--muted); font-size:0.83rem; margin-bottom:1rem;">
+      Your password is NEVER stored as plaintext. Below is what is actually saved in the database:
+    </p>
+    <div class="info-row">
+      <div class="info-label">Stored As</div>
+      <div class="hash-text">{{ user['password'] }}</div>
+    </div>
+    <p style="color:var(--muted); font-size:0.77rem; margin-top:0.8rem;">
+      ✅ Uses <strong style="color:var(--text)">PBKDF2-SHA256 with salt</strong> — impossible to reverse (Week 9 concept)
+    </p>
+  </div>
+
+  <!-- ADMIN HINT -->
+  {% if user['role'] == 'admin' %}
+  <div style="background:rgba(0,212,255,0.06); border:1px solid rgba(0,212,255,0.2); border-radius:10px; padding:1rem 1.2rem;">
+    <span style="color:var(--accent); font-weight:700;">🛡️ Admin Access:</span>
+    <span style="color:var(--muted); font-size:0.88rem;"> You have access to the
+      <a href="{{ url_for('admin') }}" style="color:var(--accent)">Admin Panel</a>
+      to view all users.
+    </span>
+  </div>
+  {% else %}
+  <div style="background:rgba(255,61,113,0.06); border:1px solid rgba(255,61,113,0.2); border-radius:10px; padding:1rem 1.2rem;">
+    <span style="color:var(--danger); font-weight:700;">🚫 Restricted:</span>
+    <span style="color:var(--muted); font-size:0.88rem;">
+      The Admin Panel is restricted to admin users only. Attempting to access it will return a 403 error.
+    </span>
+  </div>
+  {% endif %}
+
+</main>
+{% endblock %}
